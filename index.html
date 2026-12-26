@@ -1,11 +1,1361 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Hello, this is ChikaChika</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ChikaChika | Grow Healthy Habits</title>
+
+<style>
+:root {
+  --green: #315C45;
+  --sage: #A8C69F;
+  --cream: #F8F6ED;
+  --gold: #EBCB80;
+  --light: #E5EFDF;
+  --text: #29352F;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--text);
+  font-family: Arial, sans-serif;
+}
+
+header {
+  background: var(--green);
+  color: white;
+  padding: 22px;
+  text-align: center;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 32px;
+}
+
+header p {
+  margin-bottom: 0;
+  opacity: 0.85;
+}
+
+main {
+  max-width: 900px;
+  margin: auto;
+  padding: 20px 20px 110px;
+}
+
+.screen {
+  display: none;
+}
+
+.screen.active {
+  display: block;
+  animation: appear 0.3s ease;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.card {
+  background: white;
+  border-radius: 20px;
+  padding: 22px;
+  margin-bottom: 18px;
+  border: 1px solid #DCE5D7;
+  box-shadow: 0 4px 15px #315C4509;
+}
+
+h2, h3 {
+  color: var(--green);
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+  border: none;
+  border-radius: 14px;
+  padding: 14px 20px;
+  background: var(--green);
+  color: white;
+  font-weight: bold;
+}
+
+button:hover {
+  filter: brightness(1.08);
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.secondary {
+  background: var(--light);
+  color: var(--green);
+}
+
+.full {
+  width: 100%;
+}
+
+.center {
+  text-align: center;
+}
+
+.muted {
+  color: #718078;
+  font-size: 14px;
+}
+
+nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: white;
+  display: flex;
+  justify-content: space-evenly;
+  border-top: 1px solid #DCE5D7;
+  padding: 10px 4px 18px;
+  z-index: 100;
+}
+
+nav button {
+  background: transparent;
+  color: #718078;
+  padding: 8px;
+  font-size: 12px;
+}
+
+nav button.selected {
+  color: var(--green);
+  background: var(--light);
+}
+
+nav span {
+  display: block;
+  font-size: 25px;
+  margin-bottom: 4px;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.stat {
+  background: white;
+  padding: 16px 5px;
+  border-radius: 15px;
+  text-align: center;
+}
+
+.stat strong {
+  display: block;
+  color: var(--green);
+  font-size: 26px;
+  margin-bottom: 6px;
+}
+
+.garden {
+  position: relative;
+  min-height: 330px;
+  border-radius: 22px;
+  overflow: hidden;
+  background: linear-gradient(
+    #D9EDE8 0%,
+    #EDF4DF 45%,
+    #B5D39C 46%,
+    #8EB879 100%
+  );
+  padding: 25px;
+}
+
+.sun {
+  position: absolute;
+  right: 25px;
+  top: 20px;
+  font-size: 55px;
+}
+
+.garden-plants {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-content: center;
+  gap: 22px;
+  min-height: 280px;
+}
+
+.plant {
+  font-size: 48px;
+  cursor: pointer;
+  filter: drop-shadow(0 5px 2px #315C4520);
+  animation: sway 3s infinite ease-in-out;
+}
+
+@keyframes sway {
+  0%, 100% { transform: rotate(-5deg); }
+  50% { transform: rotate(5deg); }
+}
+
+.progress {
+  background: #E5EAE1;
+  height: 13px;
+  border-radius: 20px;
+  overflow: hidden;
+  margin: 12px 0;
+}
+
+.progress-fill {
+  height: 100%;
+  background: #78A66A;
+  border-radius: 20px;
+  transition: width 0.5s;
+}
+
+.timer {
+  font-size: 65px;
+  font-weight: bold;
+  color: var(--green);
+  font-variant-numeric: tabular-nums;
+  margin: 15px 0;
+}
+
+.camera {
+  position: relative;
+  background: #DCE5D7;
+  border-radius: 20px;
+  overflow: hidden;
+  min-height: 230px;
+  display: grid;
+  place-items: center;
+}
+
+video {
+  width: 100%;
+  max-height: 350px;
+  object-fit: cover;
+  transform: scaleX(-1);
+  display: none;
+}
+
+.camera-placeholder {
+  text-align: center;
+  padding: 25px;
+  color: var(--green);
+}
+
+.camera-placeholder span {
+  font-size: 55px;
+}
+
+.zones {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin: 18px 0;
+}
+
+.zone {
+  padding: 15px 5px;
+  border-radius: 12px;
+  background: #EDF0EA;
+  text-align: center;
+  font-size: 13px;
+}
+
+.zone.current {
+  background: var(--gold);
+}
+
+.zone.done {
+  background: var(--sage);
+}
+
+.collection-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(95px, 1fr));
+  gap: 12px;
+}
+
+.character {
+  background: white;
+  border: 1px solid #DCE5D7;
+  border-radius: 16px;
+  padding: 15px 5px;
+  text-align: center;
+  cursor: pointer;
+}
+
+.character .emoji {
+  font-size: 42px;
+  margin-bottom: 8px;
+}
+
+.character.locked {
+  background: #E9EDE5;
+  color: #879087;
+}
+
+.character.locked .emoji {
+  filter: grayscale(1);
+  opacity: 0.35;
+}
+
+.character-name {
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.filters {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 15px;
+}
+
+.filters button {
+  white-space: nowrap;
+  font-size: 12px;
+  padding: 10px 14px;
+}
+
+.mission {
+  padding: 15px 0;
+  border-bottom: 1px solid #E5EAE1;
+}
+
+.mission:last-child {
+  border-bottom: none;
+}
+
+.history-row {
+  padding: 14px 0;
+  border-bottom: 1px solid #E5EAE1;
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: #193C2B99;
+  z-index: 200;
+  align-items: center;
+  justify-content: center;
+  padding: 25px;
+}
+
+.modal.open {
+  display: flex;
+}
+
+.modal-content {
+  background: var(--cream);
+  padding: 30px;
+  border-radius: 25px;
+  text-align: center;
+  width: 100%;
+  max-width: 380px;
+}
+
+.big-character {
+  font-size: 100px;
+  margin: 15px 0;
+}
+
+.notice {
+  background: #FFF4D8;
+  border-radius: 12px;
+  padding: 14px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.week-chart {
+  display: flex;
+  align-items: end;
+  justify-content: space-around;
+  height: 180px;
+  gap: 10px;
+}
+
+.day-column {
+  flex: 1;
+  text-align: center;
+  font-size: 12px;
+}
+
+.bar-track {
+  height: 130px;
+  background: #EDF0EA;
+  border-radius: 8px;
+  display: flex;
+  align-items: end;
+  overflow: hidden;
+  margin-bottom: 8px;
+}
+
+.bar {
+  background: var(--sage);
+  width: 100%;
+  border-radius: 8px;
+}
+
+@media (max-width: 450px) {
+  main { padding: 15px 15px 100px; }
+  .card { padding: 17px; }
+  .timer { font-size: 55px; }
+}
+</style>
 </head>
+
 <body>
-  <h1>Hello, this is ChikaChika</h1>
+
+<header>
+  <h1>🌱 ChikaChika</h1>
+  <p>Growing healthy habits, one brush at a time.</p>
+</header>
+
+<main>
+
+<!-- HOME / GARDEN -->
+
+<section id="home" class="screen active">
+
+  <h2>Welcome to your garden!</h2>
+  <p>Brush, discover, collect and grow.</p>
+
+  <div class="stats">
+    <div class="stat">
+      <strong id="points">0</strong>
+      Garden points
+    </div>
+
+    <div class="stat">
+      <strong id="collected">1/50</strong>
+      Characters
+    </div>
+
+    <div class="stat">
+      <strong id="todayCount">0/2</strong>
+      Today's routine
+    </div>
+  </div>
+
+  <div class="garden">
+    <div class="sun">☀️</div>
+    <div id="gardenPlants" class="garden-plants"></div>
+  </div>
+
+  <div class="card" style="margin-top:18px">
+    <h3>Today's Adventure</h3>
+    <div class="center">
+      <div id="dailyEmoji" style="font-size:75px">🌻</div>
+      <h3 id="dailyName">Chika</h3>
+      <p id="dailyStory"></p>
+    </div>
+
+    <button class="full" onclick="showScreen('brush')">
+      Start Brushing Adventure
+    </button>
+  </div>
+
+</section>
+
+<!-- BRUSHING SCREEN -->
+
+<section id="brush" class="screen">
+
+  <div class="card center">
+
+    <h2>Brush Together</h2>
+    <p id="brushMessage">Ready for your brushing adventure?</p>
+
+    <div class="camera">
+      <video id="video" autoplay playsinline muted></video>
+
+      <div id="cameraPlaceholder" class="camera-placeholder">
+        <span>📷</span>
+        <p>Optional camera preview</p>
+        <button onclick="enableCamera()">Enable Camera</button>
+      </div>
+    </div>
+
+    <p class="muted">
+      Camera preview only. Automatic brushing recognition
+      is still under development.
+    </p>
+
+    <button class="secondary" onclick="stopCamera()">
+      Turn Camera Off
+    </button>
+
+    <div class="timer" id="timer">02:00</div>
+
+    <div class="progress">
+      <div class="progress-fill" id="timerProgress" style="width:0%"></div>
+    </div>
+
+    <h3>Guided Brushing Areas</h3>
+
+    <div class="zones" id="zones">
+      <div class="zone">Upper left</div>
+      <div class="zone">Upper front</div>
+      <div class="zone">Upper right</div>
+      <div class="zone">Lower left</div>
+      <div class="zone">Lower front</div>
+      <div class="zone">Lower right</div>
+    </div>
+
+    <p class="muted">
+      Follow the guidance and gently clean the inner,
+      outer and chewing surfaces.
+    </p>
+
+    <button id="startButton" onclick="startBrushing()">
+      Start
+    </button>
+
+    <button class="secondary" onclick="pauseBrushing()">
+      Pause
+    </button>
+
+    <button class="secondary" onclick="resetBrushing()">
+      Reset
+    </button>
+
+  </div>
+
+  <div class="notice">
+    Brush gently with help from a parent or caregiver when needed.
+    This prototype provides timing guidance, not a dental assessment.
+  </div>
+
+</section>
+
+<!-- CHARACTER COLLECTION -->
+
+<section id="collection" class="screen">
+
+  <h2>Character Encyclopedia</h2>
+  <p>Discover the inhabitants of your secret garden.</p>
+
+  <div class="card">
+    <strong id="collectionCount">1 of 50 discovered</strong>
+
+    <div class="progress">
+      <div class="progress-fill" id="collectionProgress"></div>
+    </div>
+  </div>
+
+  <div class="filters">
+    <button onclick="renderCollection('All')">All</button>
+    <button onclick="renderCollection('Blossom')">Blossoms</button>
+    <button onclick="renderCollection('Forest')">Forest</button>
+    <button onclick="renderCollection('Guardian')">Guardians</button>
+    <button onclick="renderCollection('Nature')">Nature</button>
+    <button onclick="renderCollection('Robot')">Robots</button>
+  </div>
+
+  <div id="collectionGrid" class="collection-grid"></div>
+
+</section>
+
+<!-- MISSIONS -->
+
+<section id="missions" class="screen">
+
+  <h2>Garden Missions</h2>
+  <p>Build your daily brushing routine.</p>
+
+  <div class="card">
+
+    <div class="mission">
+      <h3>🌅 Morning Bloom</h3>
+      <p>Complete your morning brushing routine.</p>
+      <div class="progress">
+        <div id="morningProgress" class="progress-fill"></div>
+      </div>
+      <p id="morningStatus" class="muted"></p>
+    </div>
+
+    <div class="mission">
+      <h3>🌙 Evening Garden</h3>
+      <p>Complete your evening brushing routine.</p>
+      <div class="progress">
+        <div id="eveningProgress" class="progress-fill"></div>
+      </div>
+      <p id="eveningStatus" class="muted"></p>
+    </div>
+
+    <div class="mission">
+      <h3>🌷 Garden Explorer</h3>
+      <p>Discover 10 different garden characters.</p>
+      <div class="progress">
+        <div id="explorerProgress" class="progress-fill"></div>
+      </div>
+      <p id="explorerStatus" class="muted"></p>
+    </div>
+
+    <div class="mission">
+      <h3>🌳 Garden Guardian</h3>
+      <p>Collect all 50 garden characters.</p>
+      <div class="progress">
+        <div id="guardianProgress" class="progress-fill"></div>
+      </div>
+      <p id="guardianStatus" class="muted"></p>
+    </div>
+
+  </div>
+
+  <div class="notice">
+    Rewards are limited to two routine sessions per day.
+    There is no need to brush extra times to earn more rewards.
+  </div>
+
+</section>
+
+<!-- PARENT DASHBOARD -->
+
+<section id="parent" class="screen">
+
+  <h2>Parent Dashboard</h2>
+  <p>Understand your child's brushing routine.</p>
+
+  <div class="card">
+    <h3>Child Profile</h3>
+    <label for="childName">Display name</label>
+
+    <input id="childName"
+      type="text"
+      maxlength="30"
+      placeholder="Child"
+      style="width:100%;padding:12px;border:1px solid #CCD8C7;
+      border-radius:10px;margin:10px 0">
+
+    <button onclick="saveName()">Save Profile</button>
+  </div>
+
+  <div class="stats">
+    <div class="stat">
+      <strong id="totalSessions">0</strong>
+      Sessions
+    </div>
+    <div class="stat">
+      <strong id="avgDuration">0s</strong>
+      Avg. duration
+    </div>
+    <div class="stat">
+      <strong id="parentCharacters">1</strong>
+      Characters
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Weekly Brushing Activity</h3>
+    <div id="weekChart" class="week-chart"></div>
+  </div>
+
+  <div class="card">
+    <h3>Recent Brushing History</h3>
+    <div id="history"></div>
+  </div>
+
+  <div class="card">
+    <h3>Privacy & Safety</h3>
+    <p>
+      Camera footage is not recorded or uploaded.
+      Brushing history is stored locally in this browser.
+    </p>
+    <p>
+      This prototype records timer completion, not verified
+      brushing quality or dental health.
+    </p>
+    <p>
+      The parent dashboard is a local demonstration,
+      not a password-protected or remote monitoring system.
+    </p>
+
+    <button class="secondary" onclick="clearData()">
+      Clear Local Data
+    </button>
+  </div>
+
+</section>
+
+</main>
+
+<!-- NAVIGATION -->
+
+<nav>
+  <button class="selected" data-screen="home" onclick="showScreen('home')">
+    <span>🌱</span>Garden
+  </button>
+
+  <button data-screen="brush" onclick="showScreen('brush')">
+    <span>🪥</span>Brush
+  </button>
+
+  <button data-screen="collection" onclick="showScreen('collection')">
+    <span>📖</span>Collection
+  </button>
+
+  <button data-screen="missions" onclick="showScreen('missions')">
+    <span>⭐</span>Missions
+  </button>
+
+  <button data-screen="parent" onclick="showScreen('parent')">
+    <span>📊</span>Parent
+  </button>
+</nav>
+
+<!-- CHARACTER POPUP -->
+
+<div class="modal" id="modal">
+  <div class="modal-content">
+    <h2 id="modalTitle"></h2>
+    <div id="modalEmoji" class="big-character"></div>
+    <h3 id="modalName"></h3>
+    <p id="modalDescription"></p>
+    <button class="full" onclick="closeModal()">Continue</button>
+  </div>
+</div>
+
+<script>
+
+// ========================================
+// 50 COLLECTIBLE GARDEN CHARACTERS
+// ========================================
+
+const characterGroups = [
+  {
+    category: "Blossom",
+    names: [
+      "Chika", "Petalia", "Roselle", "Bloomie", "Daffy",
+      "Tulipa", "Marigold", "Lavie", "Poppy", "Florin"
+    ],
+    emojis: ["🌻","🌸","🌹","🌼","🏵️","🌷","🌺","🪻","💐","🪷"],
+    story: "A blossom spirit that reminds you to clean every part of your smile."
+  },
+  {
+    category: "Forest",
+    names: [
+      "Mossy", "Shroomie", "Fernie", "Clover",
+      "Truffle", "Bramble", "Ivy", "Lichen",
+      "Sprig", "Morel"
+    ],
+    emojis: ["🌿","🍄","🌱","🍀","🍄‍🟫","🌾","🍃","🪴","🌿","🍄"],
+    story: "A forest creature that grows through patient, consistent care."
+  },
+  {
+    category: "Guardian",
+    names: [
+      "Oakie", "Piney", "Willow", "Maple",
+      "Hazel", "Chestie", "Cedar", "Bamboo",
+      "Twiggy", "Seedling"
+    ],
+    emojis: ["🌰","🌲","🌳","🍁","🥜","🌰","🌲","🎋","🪵","🌱"],
+    story: "A garden guardian that celebrates your daily brushing routine."
+  },
+  {
+    category: "Nature",
+    names: [
+      "Dewi", "Misty", "Sunny", "Breeze",
+      "Rainie", "Pebble", "Cloudie", "Rainbow",
+      "Frosty", "Droplet"
+    ],
+    emojis: ["💧","🌫️","☀️","🍃","🌧️","🪨","☁️","🌈","❄️","💦"],
+    story: "A nature spirit that reminds you to care for your teeth gently."
+  },
+  {
+    category: "Robot",
+    names: [
+      "Botani", "SproutBot", "BloomBot", "MossBot",
+      "SeedBot", "LeafBot", "GardenBot", "DewBot",
+      "PetalBot", "RootBot"
+    ],
+    emojis: ["🤖","🌱","🌼","🌿","🫘","🍃","🪴","💧","🌸","🔋"],
+    story: "A botanical robot that helps guide your brushing adventure."
+  }
+];
+
+const characters = characterGroups.flatMap((group, g) =>
+  group.names.map((name, i) => ({
+    id: g * 10 + i,
+    name,
+    emoji: group.emojis[i],
+    category: group.category,
+    story: group.story
+  }))
+);
+
+// ========================================
+// LOCAL DATA STORAGE
+// ========================================
+
+const storageKey = "chikachika_v1";
+
+function defaultData() {
+  return {
+    points: 0,
+    unlocked: [0],
+    history: [],
+    childName: "Child"
+  };
+}
+
+let data;
+
+try {
+  data = JSON.parse(localStorage.getItem(storageKey))
+    || defaultData();
+} catch {
+  data = defaultData();
+}
+
+function saveData() {
+  try {
+    localStorage.setItem(storageKey, JSON.stringify(data));
+  } catch {
+    console.warn("Local storage is unavailable.");
+  }
+}
+
+function dateKey(date = new Date()) {
+  return date.toLocaleDateString("en-CA");
+}
+
+function todaySessions() {
+  return data.history.filter(
+    session => session.day === dateKey()
+  );
+}
+
+function currentRoutine() {
+  return new Date().getHours() < 12
+    ? "Morning" : "Evening";
+}
+
+// ========================================
+// SCREEN NAVIGATION
+// ========================================
+
+function showScreen(id) {
+  document.querySelectorAll(".screen").forEach(screen => {
+    screen.classList.remove("active");
+  });
+
+  document.getElementById(id).classList.add("active");
+
+  document.querySelectorAll("nav button").forEach(button => {
+    button.classList.toggle(
+      "selected",
+      button.dataset.screen === id
+    );
+  });
+
+  if (id !== "brush") {
+    pauseBrushing();
+    stopCamera();
+  }
+
+  updateUI();
+  window.scrollTo(0, 0);
+}
+
+// ========================================
+// GARDEN
+// ========================================
+
+function updateGarden() {
+  const garden = document.getElementById("gardenPlants");
+  garden.replaceChildren();
+
+  data.unlocked.forEach(id => {
+    const character = characters[id];
+    const plant = document.createElement("div");
+
+    plant.className = "plant";
+    plant.textContent = character.emoji;
+    plant.title = character.name;
+    plant.onclick = () => showCharacter(id);
+
+    garden.appendChild(plant);
+  });
+
+  const next = characters.find(
+    character => !data.unlocked.includes(character.id)
+  ) || characters[0];
+
+  document.getElementById("dailyEmoji").textContent = next.emoji;
+  document.getElementById("dailyName").textContent = next.name;
+  document.getElementById("dailyStory").textContent = next.story;
+}
+
+// ========================================
+// CAMERA PREVIEW
+// ========================================
+
+let cameraStream = null;
+
+async function enableCamera() {
+  if (cameraStream) return;
+
+  try {
+    cameraStream = await navigator.mediaDevices.getUserMedia({
+      video: { facingMode: "user" },
+      audio: false
+    });
+
+    const video = document.getElementById("video");
+    video.srcObject = cameraStream;
+    video.style.display = "block";
+
+    document.getElementById("cameraPlaceholder").style.display = "none";
+
+  } catch {
+    alert(
+      "Camera access is unavailable. You can still use the brushing timer."
+    );
+  }
+}
+
+function stopCamera() {
+  if (cameraStream) {
+    cameraStream.getTracks().forEach(track => track.stop());
+    cameraStream = null;
+  }
+
+  const video = document.getElementById("video");
+  video.srcObject = null;
+  video.style.display = "none";
+
+  document.getElementById("cameraPlaceholder").style.display = "block";
+}
+
+window.addEventListener("pagehide", stopCamera);
+
+// ========================================
+// TWO-MINUTE BRUSHING TIMER
+// ========================================
+
+let remaining = 120;
+let timerInterval = null;
+let deadline = null;
+
+const zoneNames = [
+  "upper left teeth",
+  "upper front teeth",
+  "upper right teeth",
+  "lower left teeth",
+  "lower front teeth",
+  "lower right teeth"
+];
+
+function updateTimer() {
+  const minutes = Math.floor(remaining / 60);
+  const seconds = remaining % 60;
+
+  document.getElementById("timer").textContent =
+    String(minutes).padStart(2, "0") + ":" +
+    String(seconds).padStart(2, "0");
+
+  const elapsed = 120 - remaining;
+
+  document.getElementById("timerProgress").style.width =
+    (elapsed / 120 * 100) + "%";
+
+  const currentZone = Math.min(5, Math.floor(elapsed / 20));
+
+  document.querySelectorAll(".zone").forEach((zone, i) => {
+    zone.className = "zone";
+
+    if (elapsed >= (i + 1) * 20) {
+      zone.classList.add("done");
+    } else if (i === currentZone && timerInterval) {
+      zone.classList.add("current");
+    }
+  });
+
+  if (timerInterval && remaining > 0) {
+    document.getElementById("brushMessage").textContent =
+      "Gently brush your " + zoneNames[currentZone] + "!";
+  }
+}
+
+function startBrushing() {
+  if (timerInterval || remaining === 0) return;
+
+  deadline = Date.now() + remaining * 1000;
+
+  timerInterval = setInterval(() => {
+    remaining = Math.max(
+      0, Math.ceil((deadline - Date.now()) / 1000)
+    );
+
+    updateTimer();
+
+    if (remaining === 0) {
+      clearInterval(timerInterval);
+      timerInterval = null;
+      finishBrushing();
+    }
+  }, 200);
+
+  document.getElementById("startButton").textContent = "Brushing...";
+  updateTimer();
+}
+
+function pauseBrushing() {
+  if (!timerInterval) return;
+
+  remaining = Math.max(
+    0, Math.ceil((deadline - Date.now()) / 1000)
+  );
+
+  clearInterval(timerInterval);
+  timerInterval = null;
+
+  document.getElementById("startButton").textContent = "Resume";
+  document.getElementById("brushMessage").textContent = "Paused";
+  updateTimer();
+}
+
+function resetBrushing() {
+  clearInterval(timerInterval);
+  timerInterval = null;
+  remaining = 120;
+
+  document.getElementById("startButton").textContent = "Start";
+  document.getElementById("brushMessage").textContent =
+    "Ready for your brushing adventure?";
+
+  updateTimer();
+}
+
+function finishBrushing() {
+  stopCamera();
+
+  const routine = currentRoutine();
+
+  const alreadyCompleted = todaySessions().some(
+    session => session.routine === routine
+  );
+
+  data.history.push({
+    day: dateKey(),
+    time: new Date().toLocaleTimeString([], {
+      hour: "2-digit",
+      minute: "2-digit"
+    }),
+    duration: 120,
+    routine
+  });
+
+  let reward = null;
+
+  // Reward each routine only once per day.
+  if (!alreadyCompleted) {
+    data.points += 10;
+
+    const available = characters.filter(
+      character => !data.unlocked.includes(character.id)
+    );
+
+    if (available.length) {
+      reward = available[0];
+      data.unlocked.push(reward.id);
+    }
+  }
+
+  saveData();
+  updateUI();
+
+  if (reward) {
+    openModal(
+      "New Character Discovered!",
+      reward.emoji,
+      reward.name,
+      reward.story + " Your garden earned 10 points!"
+    );
+  } else {
+    openModal(
+      "Routine Complete!",
+      "🌱",
+      "Great work!",
+      "Your two-minute timer is complete. Enjoy your garden!"
+    );
+  }
+
+  resetBrushing();
+  showScreen("home");
+}
+
+// ========================================
+// CHARACTER ENCYCLOPEDIA
+// ========================================
+
+let selectedCategory = "All";
+
+function renderCollection(category = selectedCategory) {
+  selectedCategory = category;
+
+  const grid = document.getElementById("collectionGrid");
+  grid.replaceChildren();
+
+  const filtered = characters.filter(character =>
+    category === "All" || character.category === category
+  );
+
+  filtered.forEach(character => {
+    const unlocked = data.unlocked.includes(character.id);
+    const card = document.createElement("div");
+
+    card.className = "character" + (unlocked ? "" : " locked");
+
+    const emoji = document.createElement("div");
+    emoji.className = "emoji";
+    emoji.textContent = unlocked ? character.emoji : "🔒";
+
+    const name = document.createElement("div");
+    name.className = "character-name";
+    name.textContent = unlocked ? character.name : "Unknown";
+
+    const number = document.createElement("p");
+    number.className = "muted";
+    number.textContent =
+      "#" + String(character.id + 1).padStart(3, "0");
+
+    card.append(emoji, name, number);
+    card.onclick = () => showCharacter(character.id);
+
+    grid.appendChild(card);
+  });
+}
+
+function showCharacter(id) {
+  const character = characters[id];
+
+  if (!data.unlocked.includes(id)) {
+    openModal(
+      "Undiscovered Character",
+      "🔒",
+      "Mystery Friend",
+      "Continue your regular brushing routine to discover new garden friends."
+    );
+    return;
+  }
+
+  openModal(
+    character.category + " Collection",
+    character.emoji,
+    character.name,
+    character.story
+  );
+}
+
+// ========================================
+// MISSIONS
+// ========================================
+
+function updateMissions() {
+  const sessions = todaySessions();
+
+  const morning = sessions.some(s => s.routine === "Morning");
+  const evening = sessions.some(s => s.routine === "Evening");
+
+  document.getElementById("morningProgress").style.width =
+    morning ? "100%" : "0%";
+
+  document.getElementById("eveningProgress").style.width =
+    evening ? "100%" : "0%";
+
+  document.getElementById("morningStatus").textContent =
+    morning ? "Completed ✓" : "Not completed yet";
+
+  document.getElementById("eveningStatus").textContent =
+    evening ? "Completed ✓" : "Not completed yet";
+
+  document.getElementById("explorerProgress").style.width =
+    Math.min(100, data.unlocked.length / 10 * 100) + "%";
+
+  document.getElementById("explorerStatus").textContent =
+    Math.min(10, data.unlocked.length) + " / 10 characters";
+
+  document.getElementById("guardianProgress").style.width =
+    data.unlocked.length / 50 * 100 + "%";
+
+  document.getElementById("guardianStatus").textContent =
+    data.unlocked.length + " / 50 characters";
+}
+
+// ========================================
+// PARENT DASHBOARD
+// ========================================
+
+function saveName() {
+  data.childName =
+    document.getElementById("childName").value.trim() || "Child";
+
+  saveData();
+  alert("Profile saved on this device.");
+}
+
+function renderParent() {
+  document.getElementById("childName").value = data.childName;
+
+  document.getElementById("totalSessions").textContent =
+    data.history.length;
+
+  const average = data.history.length
+    ? Math.round(
+        data.history.reduce((sum, s) => sum + s.duration, 0)
+        / data.history.length
+      )
+    : 0;
+
+  document.getElementById("avgDuration").textContent =
+    average + "s";
+
+  document.getElementById("parentCharacters").textContent =
+    data.unlocked.length;
+
+  const history = document.getElementById("history");
+  history.replaceChildren();
+
+  if (!data.history.length) {
+    history.textContent = "No brushing sessions recorded yet.";
+  }
+
+  data.history.slice().reverse().slice(0, 14).forEach(session => {
+    const row = document.createElement("div");
+    row.className = "history-row";
+
+    const label = document.createElement("span");
+    label.textContent =
+      session.day + " · " + session.routine;
+
+    const duration = document.createElement("strong");
+    duration.textContent = session.duration + "s ✓";
+
+    row.append(label, duration);
+    history.appendChild(row);
+  });
+
+  renderWeekChart();
+}
+
+function renderWeekChart() {
+  const chart = document.getElementById("weekChart");
+  chart.replaceChildren();
+
+  for (let i = 6; i >= 0; i--) {
+    const date = new Date();
+    date.setDate(date.getDate() - i);
+
+    const sessions = data.history.filter(
+      s => s.day === dateKey(date)
+    );
+
+    const count = new Set(
+      sessions.map(s => s.routine)
+    ).size;
+
+    const column = document.createElement("div");
+    column.className = "day-column";
+
+    const track = document.createElement("div");
+    track.className = "bar-track";
+
+    const bar = document.createElement("div");
+    bar.className = "bar";
+    bar.style.height = (count / 2 * 100) + "%";
+
+    const label = document.createElement("div");
+    label.textContent = date.toLocaleDateString(
+      "en", { weekday: "short" }
+    );
+
+    track.appendChild(bar);
+    column.append(track, label);
+    chart.appendChild(column);
+  }
+}
+
+function clearData() {
+  if (confirm("Delete all locally stored ChikaChika progress?")) {
+    resetBrushing();
+    stopCamera();
+    data = defaultData();
+    saveData();
+    updateUI();
+  }
+}
+
+// ========================================
+// POPUP
+// ========================================
+
+function openModal(title, emoji, name, description) {
+  document.getElementById("modalTitle").textContent = title;
+  document.getElementById("modalEmoji").textContent = emoji;
+  document.getElementById("modalName").textContent = name;
+  document.getElementById("modalDescription").textContent = description;
+  document.getElementById("modal").classList.add("open");
+}
+
+function closeModal() {
+  document.getElementById("modal").classList.remove("open");
+}
+
+// ========================================
+// UPDATE APPLICATION
+// ========================================
+
+function updateUI() {
+  document.getElementById("points").textContent = data.points;
+
+  document.getElementById("collected").textContent =
+    data.unlocked.length + "/50";
+
+  const routines = new Set(
+    todaySessions().map(session => session.routine)
+  );
+
+  document.getElementById("todayCount").textContent =
+    routines.size + "/2";
+
+  document.getElementById("collectionCount").textContent =
+    data.unlocked.length + " of 50 discovered";
+
+  document.getElementById("collectionProgress").style.width =
+    data.unlocked.length / 50 * 100 + "%";
+
+  updateGarden();
+  renderCollection();
+  updateMissions();
+  renderParent();
+}
+
+updateUI();
+updateTimer();
+
+</script>
+
 </body>
 </html>
